@@ -176,7 +176,7 @@
 
 .izi-order-shell {width:min(312px,100%);min-width:0;border-radius:20px}
 .izi-order-shell.top-tag {padding:2px 0 4px;background:linear-gradient(180deg, #ffffff05, transparent 11%),linear-gradient(180deg,#00ba781f 10%,transparent 25%)}
-.izi-tag-header {width:174px;margin-inline:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
+.izi-tag-header {width:max-content;min-width:174px;white-space:nowrap;margin-inline:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
 .izi-price-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px}
 .izi-price-header .izi-order-stock {position:relative;top:-4px;min-width:132px;justify-content:space-between;margin:0 4px 0 0;white-space:nowrap}
 .izi-order-shell:not(.top-tag) .izi-order-instant {position:static;width:max-content;margin:0 0 12px auto}
