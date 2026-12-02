@@ -39,7 +39,7 @@ function PurchasePanel() {
   const dialog = useRef(null);
   const safetyButton = useRef(null);
   const pressedBackdrop = useRef(false);
-  const [packageMode, setMode] = useState(() => new URLSearchParams(location.search).get('view') === 'packs');
+  const [packageMode, setMode] = useState(() => new URLSearchParams(location.search).get('view') !== 'single');
   const [packs, setPacks] = useState(initialPacks);
   const [selectedId, select] = useState(initialPacks[0].id);
   const [topTag, setTopTag] = useState(true);
