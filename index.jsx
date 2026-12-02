@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './base.css';
 import './purchase.css';
-import { OrderTotal } from './OrderTotal.jsx';
+import { RollingPrice } from './OrderTotal.jsx';
 import { ShieldMotion } from './ShieldMotion.jsx';
 
 import { initialPacks, PackagePicker, PackageSettings, price, rate } from './PackageSettings.jsx';
@@ -42,7 +42,7 @@ function PurchasePanel() {
   const [packageMode, setMode] = useState(true);
   const [packs, setPacks] = useState(initialPacks);
   const [selectedId, select] = useState(initialPacks[0].id);
-  const [people, setPeople] = useState(true);
+  const [topTag, setTopTag] = useState(true);
   const [unitPrice, setUnitPrice] = useState(true);
   const [hint, setHint] = useState(true);
   const [stockVisible, setStockVisible] = useState(true);
@@ -88,22 +88,27 @@ function PurchasePanel() {
 
   return <main className="izi-purchase-demo">
     <div className="izi-playground">
-    <section className={packageMode ? "izi-order izi-order-pack" : "izi-order"} aria-label="Покупка товара">
+    <section className={topTag ? 'izi-order-shell top-tag' : 'izi-order-shell'} aria-label="Покупка товара">
+      {topTag && <div className="izi-tag-header"><Icon name="bolt"/>Моментальная выдача</div>}
+      <div className={packageMode ? 'izi-order izi-order-pack' : 'izi-order'}>
       <div className="izi-order-body">
-        <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>
-        <div className="izi-order-price">{packageMode ? price(cents / 100) : formatPrice.format(1)}</div>
-        {packageMode ? <div className="izi-pack-meta">
-          {unitPrice && <span>{rate(selected)} за {people ? 'человека' : 'штуку'}</span>}
-          {stockVisible && <span className="izi-pack-stock">В наличии {formatCount.format(stock)}</span>}
-        </div> : stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
+        {!topTag && <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>}
+        <div className="izi-price-header">
+          <div className="izi-order-price"><RollingPrice value={cents} formatted={packageMode ? price(cents / 100) : total}/></div>
+          {stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
+        </div>
+        {unitPrice && <div className="izi-pack-meta">
+          <span><RollingPrice value={packageMode ? cents / selected.count : 100}
+            formatted={packageMode ? rate(selected) : price(1)}/> за штуку</span>
+        </div>}
         <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
-        {packageMode ? <PackagePicker packs={packs} selected={selected} select={select} people={people} hint={hint}/>
+        {packageMode ? <PackagePicker packs={packs} selected={selected} select={select} hint={hint}/>
           : <div className="izi-order-quantity">
           <div><strong>Количество</strong><small>До {formatCount.format(limit)} шт. за заказ</small></div>
           <QuantityStepper quantity={quantity} setQuantity={setQuantity}/>
         </div>}
         <button className="izi-order-buy izi-order-submit" aria-label={`Купить за ${total}`} type="button">
-          <span className="izi-buy-verb" aria-hidden="true">Купить за</span><OrderTotal cents={cents}/>
+          <span className="izi-buy-verb" aria-hidden="true">Купить за</span><RollingPrice value={cents} formatted={total}/>
         </button>
       </div>
       <button className="izi-order-safe" ref={safetyButton} onClick={openSafety} aria-haspopup="dialog"
@@ -118,9 +123,10 @@ function PurchasePanel() {
         onPointerLeave={() => setSafetyPressed(false)} onBlur={() => setSafetyPressed(false)}>
         <Icon name="shield"/><span>Безопасная сделка</span><Icon name="chevron"/>
       </button>
+      </div>
     </section>
 
-    <PackageSettings {...{packageMode,setMode,packs,setPacks,people,setPeople,unitPrice,setUnitPrice,
+    <PackageSettings {...{packageMode,setMode,packs,setPacks,topTag,setTopTag,unitPrice,setUnitPrice,
       hint,setHint,stockVisible,setStockVisible,limit}}/>
     </div>
 

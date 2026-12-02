@@ -6,7 +6,6 @@ export const initialPacks = [
   { id: 3, count: 50, cents: 50000 },
 ];
 
-const plural = new Intl.PluralRules('ru');
 const money = new Intl.NumberFormat('ru-RU', {
   style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2,
 });
@@ -18,24 +17,20 @@ export const rate = pack => {
   const rubles = pack.cents / (100 * pack.count);
   return rubles < 0.01 ? fractionalPrice.format(rubles) : price(rubles);
 };
-export const unitCount = (n, people) => people
-  ? n + (plural.select(n) === 'few' ? ' человека' : ' человек')
-  : n + ' шт.';
-
-export function PackagePicker({ packs, selected, select, people, hint }) {
+export function PackagePicker({ packs, selected, select, hint }) {
   // Compare integer cross-products so equal rates do not acquire a spurious discount.
   const cheapest = packs.reduce((best, pack) =>
     pack.cents * best.count < best.cents * pack.count ? pack : best);
   const hasSaving = packs.some(pack => pack.cents * cheapest.count > cheapest.cents * pack.count);
   return <div className="izi-pack-picker">
-    <div className="izi-pack-legend">{people ? 'Количество человек' : 'Количество штук'}</div>
+    <div className="izi-pack-legend">Количество</div>
     <div className="izi-pack-options" role="group" aria-label="Варианты продавца">
       {packs.map(pack => <button key={pack.id} aria-pressed={pack.id === selected.id}
-        aria-label={unitCount(pack.count, people) + ', ' + price(pack.cents / 100)}
+        aria-label={pack.count + ' шт., ' + price(pack.cents / 100)}
         onClick={() => select(pack.id)}>{pack.count}</button>)}
     </div>
     {hint && hasSaving && <p className="izi-pack-hint"><span aria-hidden="true">↘</span>
-      <span>Выгоднее за {people ? 'человека' : 'штуку'} <b>· {unitCount(cheapest.count, people)} по {rate(cheapest)}</b></span>
+      <span>Выгоднее <b>· {cheapest.count} шт. по {rate(cheapest)}</b></span>
     </p>}
   </div>;
 }
@@ -64,7 +59,7 @@ function PackField({ label, value, decimal, validate, save }) {
     }}/>;
 }
 
-export function PackageSettings({ packageMode, setMode, packs, setPacks, people, setPeople,
+export function PackageSettings({ packageMode, setMode, packs, setPacks, topTag, setTopTag,
   unitPrice, setUnitPrice, hint, setHint, stockVisible, setStockVisible, limit }) {
   const nextId = useRef(Math.max(...packs.map(pack => pack.id)) + 1);
   function update(id, values) {
@@ -89,11 +84,6 @@ export function PackageSettings({ packageMode, setMode, packs, setPacks, people,
       <button aria-pressed={packageMode} onClick={() => setMode(true)}>Пакеты</button>
     </div>
     {packageMode && <>
-      <label className="izi-config-unit">Единица
-        <select value={people ? 'people' : 'items'} onChange={e => setPeople(e.target.value === 'people')}>
-          <option value="people">Человек</option><option value="items">Штука</option>
-        </select>
-      </label>
       <section className="izi-config-packs">
         <h3>Пакеты продавца <span>{packs.length} / 10</span></h3>
         <div className="izi-config-row izi-config-columns" aria-hidden="true">
@@ -110,9 +100,10 @@ export function PackageSettings({ packageMode, setMode, packs, setPacks, people,
         </div>)}
         <button className="izi-config-add" disabled={packs.length >= 10} onClick={addPack}>+ Добавить пакет</button>
       </section>
-      <Toggle label={'Цена за ' + (people ? 'человека' : 'штуку')} value={unitPrice} change={setUnitPrice}/>
       <Toggle label="Подсказка о выгоде" value={hint} change={setHint}/>
     </>}
+    <Toggle label="Цена за штуку" value={unitPrice} change={setUnitPrice}/>
+    <Toggle label="Тег выдачи сверху" value={topTag} change={setTopTag}/>
     <Toggle label="Остаток в наличии" value={stockVisible} change={setStockVisible}/>
   </aside>;
 }
