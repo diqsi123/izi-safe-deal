@@ -3,12 +3,12 @@
   background:#141517; color:#dfdfdf; font:500 12px/1.4 Inter,system-ui,sans-serif;
 }
 .izi-order {
-  position:relative; width:min(304px,100%); overflow:hidden; border-radius:20px;
+  position:relative; width:min(312px,100%); overflow:hidden; border-radius:20px;
   background:linear-gradient(180deg,transparent 61.44%,rgb(0 186 120 / .04)),linear-gradient(180deg,transparent 61.44%,rgb(255 255 255 / .02)),#1f1f21;
 }
 .izi-purchase-demo button {color:inherit;font:inherit;cursor:pointer;border:0}
 .izi-purchase-demo :focus-visible {outline:none}
-.izi-order-body {padding:24px 20px 13px}
+.izi-order-body {padding:24px 16px 13px}
 .izi-order-price {font-size:28px;line-height:26px;font-weight:600;letter-spacing:-.56px;color:#f7f7f7}
 .izi-order-stock {display:flex;align-items:center;gap:6px;margin-top:8px;color:rgb(156 156 159 / .8)}
 .izi-order-stock span {padding:2px 6px;background:#2c2c2f;color:#f4f4f5;border-radius:6px;line-height:17px}
@@ -19,13 +19,13 @@
 .izi-order-quantity strong,.izi-order-quantity small {display:block}
 .izi-order-quantity strong {font-weight:600;font-size:13px;line-height:18px}
 .izi-order-quantity small {margin-top:2px;color:rgb(156 156 159 / .8);font-size:12px;line-height:17px}
-.izi-stepper {background:#2c2c2f;border-radius:16px;padding:4px;display:flex;align-items:center}
-.izi-stepper button {width:32px;height:32px;display:grid;place-items:center;background:transparent;border-radius:12px}
+.izi-stepper {background:#2c2c2f;border-radius:16px;padding:1px 2px;height:40px;display:flex;align-items:center}
+.izi-stepper button {width:38px;height:38px;display:grid;place-items:center;background:transparent;border-radius:10px}
 .izi-stepper button:disabled {opacity:.58;cursor:default}
-.izi-stepper output {width:40px;text-align:center;color:#f4f4f5;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.izi-stepper output {width:32px;height:38px;display:grid;place-items:center;text-align:center;color:#f4f4f5;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .izi-purchase-demo .izi-order-buy {display:block;width:100%;height:46px;margin-top:16px;border-radius:12px;background:linear-gradient(180deg,#009e67,#0aa871 35%,#0aa971 66%,#13b17b);box-shadow:inset 0 0 0 1px #48e2ae66,inset 1px 0 0 #4cdca1;color:#fff;font-size:14px;font-weight:600;line-height:14px}
 .izi-purchase-demo .izi-order-safe {width:100%;background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 0 20px;color:#07bf7f;font-size:13px;font-weight:600;line-height:18px}
-.izi-order-safe span {text-align:left}
+.izi-order-safe span {width:126px;text-align:left}
 .izi-safe-dialog {
   box-sizing:border-box; margin:auto; width:min(362px,calc(100vw - 24px)); max-width:none;
   max-height:calc(100dvh - 12px); overflow:auto; overscroll-behavior:contain;
@@ -121,17 +121,17 @@
   .izi-order-safe::before {transition:opacity 180ms ease-out}
   .izi-order-safe:is([data-pressed],:focus-visible:active)::before {transition-duration:115ms}
 }
-.izi-stepper output {display:block}
 
 .izi-purchase-demo:has(.izi-playground) {align-items:start}
 .izi-playground {
-  display:grid; grid-template-columns:minmax(0,392px) 284px; align-items:start;
-  gap:clamp(28px,5vw,76px); width:min(100%,752px); margin:clamp(32px,12vh,112px) auto 32px;
+  display:grid; grid-template-columns:minmax(0,312px) 284px; align-items:start;
+  gap:clamp(28px,5vw,76px); width:min(100%,calc(596px + clamp(28px,5vw,76px))); margin:clamp(32px,12vh,112px) auto 32px;
 }
 .izi-playground .izi-order {width:100%}
-.izi-order-pack .izi-order-body {padding:24px 22px 16px}
 .izi-order-pack .izi-order-instant {position:static;float:right;width:max-content;margin:0 0 6px 8px}
-.izi-order-pack .izi-order-price {line-height:1.1;font-variant-numeric:tabular-nums}
+.izi-order-price {display:flex;align-items:center;min-height:26px;font-variant-numeric:tabular-nums}
+.izi-order-price .izi-money-row,.izi-order-price .izi-money-digit > span {line-height:26px}
+.izi-order-price .izi-money-digit {height:26px}
 .izi-pack-meta {clear:both;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#b9b9bd;margin-top:7px;font-variant-numeric:tabular-nums}
 .izi-pack-meta:empty {display:none}
 .izi-pack-stock {margin-left:auto;color:#a1a1a6}
@@ -172,19 +172,19 @@
   .izi-pack-options button:not([aria-pressed=true]):hover,.izi-config-add:enabled:hover {background:#37373b}
 }
 @media(max-width:700px) {
-  .izi-playground {grid-template-columns:minmax(0,392px);justify-content:center;gap:18px;margin:12px auto}
-  .izi-order-pack .izi-order-body {padding:20px 16px 14px}
+  .izi-playground {grid-template-columns:minmax(0,312px);justify-content:center;gap:18px;margin:12px auto}
+  .izi-purchase-demo {padding-inline:4px}
 }
 
 .izi-order-shell {width:100%;min-width:0;border-radius:20px}
 .izi-order-shell.top-tag {padding:2px 0 4px;background:linear-gradient(180deg, #ffffff05, transparent 11%),linear-gradient(180deg,#00ba781f 10%,transparent 25%)}
-.izi-tag-header {height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
+.izi-tag-header {width:174px;margin-inline:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
 .izi-price-header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
-.izi-price-header .izi-order-stock {margin:0 0 0 auto;white-space:nowrap}
+.izi-price-header .izi-order-stock {min-width:132px;justify-content:space-between;margin:0 4px 0 auto;white-space:nowrap}
+.top-tag .izi-price-header .izi-order-stock {align-self:flex-start;position:relative;top:-5px}
 .izi-order-shell:not(.top-tag) .izi-order-instant {position:static;float:right;margin:0 0 8px 8px;width:max-content}
 .izi-order-shell:not(.top-tag) .izi-price-header {display:block}
 .izi-order-shell:not(.top-tag) .izi-order-stock {width:max-content;margin:6px 0 0}
-.izi-stepper output {display:grid;place-items:center;height:32px;border-radius:9px;background:#38383b}
 .izi-money,.izi-money-row {display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .izi-money-row {line-height:1.24}
 .izi-money-digit {position:relative;display:block;width:1ch;height:1.24em;overflow:hidden;text-align:center}

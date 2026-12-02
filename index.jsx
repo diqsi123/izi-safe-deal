@@ -39,11 +39,14 @@ function PurchasePanel() {
   const dialog = useRef(null);
   const safetyButton = useRef(null);
   const pressedBackdrop = useRef(false);
-  const [packageMode, setMode] = useState(true);
+  const [packageMode, setMode] = useState(false);
   const [packs, setPacks] = useState(initialPacks);
   const [selectedId, select] = useState(initialPacks[0].id);
   const [topTag, setTopTag] = useState(true);
-  const [unitPrice, setUnitPrice] = useState(true);
+  const [packUnitPrice, setPackUnitPrice] = useState(true);
+  const [singleUnitPrice, setSingleUnitPrice] = useState(false);
+  const unitPrice = packageMode ? packUnitPrice : singleUnitPrice;
+  const setUnitPrice = packageMode ? setPackUnitPrice : setSingleUnitPrice;
   const [hint, setHint] = useState(true);
   const [stockVisible, setStockVisible] = useState(true);
   const selected = packs.find(pack => pack.id === selectedId) ?? packs[0];
