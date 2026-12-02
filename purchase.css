@@ -136,8 +136,8 @@
 .izi-pack-picker {margin-top:24px}
 .izi-pack-legend {font-size:13px;font-weight:600}
 .izi-pack-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
-.izi-pack-options button,.izi-purchase-demo .izi-option-ghost {height:38px;background:#2c2c2f;color:#d8d8db;border-radius:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.izi-pack-options button[aria-pressed=true],.izi-purchase-demo .izi-option-ghost[aria-pressed=true] {color:var(--green);background:color-mix(in srgb,var(--green) 12%,#1f1f21);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 42%,transparent)}
+.izi-pack-options button {height:38px;background:#2c2c2f;color:#d8d8db;border-radius:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.izi-pack-options button[aria-pressed=true] {color:var(--green);background:color-mix(in srgb,var(--green) 12%,#1f1f21);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 42%,transparent)}
 .izi-pack-meta {column-gap:5px}
 .izi-pack-meta strong {color:#dfdfdf;font-weight:600}
 .izi-rate {display:inline-flex;gap:.25em;align-items:center}
@@ -177,7 +177,7 @@
   .izi-purchase-demo {padding-inline:4px}
 }
 
-.izi-order-shell {position:relative;isolation:isolate;width:min(312px,100%);min-width:0;border-radius:20px}
+.izi-order-shell {width:min(312px,100%);min-width:0;border-radius:20px}
 .izi-order-shell.top-tag {padding:2px 0 4px;background:linear-gradient(180deg, #ffffff05, transparent 11%),linear-gradient(180deg,#00ba781f 10%,transparent 25%)}
 .izi-tag-header {width:max-content;min-width:174px;white-space:nowrap;margin-inline:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
 .izi-price-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px}
