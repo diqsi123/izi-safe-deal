@@ -24,7 +24,16 @@ export function BestPack({ packs, select }) {
   const hasSaving = packs.some(pack => pack.cents * cheapest.count > cheapest.cents * pack.count);
   if (!hasSaving) return null;
   return <div className="izi-best-pack">
-    <span className="izi-percent" aria-hidden="true">%</span>
+    <svg className="izi-percent" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path fill="currentColor" fillRule="evenodd" d="
+        M7.1 1.1Q8 .5 8.9 1.1L10.4 2.1L12.2 2.4Q13.4 2.6 13.6 3.8L13.9 5.6L14.9 7.1Q15.5 8 14.9 8.9
+        L13.9 10.4L13.6 12.2Q13.4 13.4 12.2 13.6L10.4 13.9L8.9 14.9Q8 15.5 7.1 14.9
+        L5.6 13.9L3.8 13.6Q2.6 13.4 2.4 12.2L2.1 10.4L1.1 8.9Q.5 8 1.1 7.1
+        L2.1 5.6L2.4 3.8Q2.6 2.6 3.8 2.4L5.6 2.1Z
+        M7.15 5.8a1.35 1.35 0 1 1-2.7 0 1.35 1.35 0 0 1 2.7 0Z
+        M11.55 10.2a1.35 1.35 0 1 1-2.7 0 1.35 1.35 0 0 1 2.7 0Z
+        M9.97 4.87a.82.82 0 0 1 1.16 1.16l-5.1 5.1a.82.82 0 0 1-1.16-1.16Z"/>
+    </svg>
     <span><button type="button" onClick={() => select(cheapest.id)}>Выгоднее всего {cheapest.count} шт.</button>
       {' · '}{rate(cheapest)} за штуку</span>
   </div>;
