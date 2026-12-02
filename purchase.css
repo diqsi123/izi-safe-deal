@@ -128,11 +128,9 @@
   gap:clamp(28px,5vw,76px); width:min(100%,calc(596px + clamp(28px,5vw,76px))); margin:clamp(32px,12vh,112px) auto 32px;
 }
 .izi-playground .izi-order {width:100%}
-.izi-order-pack .izi-order-instant {position:static;float:right;width:max-content;margin:0 0 6px 8px}
-.izi-order-price {display:flex;align-items:center;min-height:26px;font-variant-numeric:tabular-nums}
-.izi-order-price .izi-money-row,.izi-order-price .izi-money-digit > span {line-height:26px}
-.izi-order-price .izi-money-digit {height:26px}
-.izi-pack-meta {clear:both;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#b9b9bd;margin-top:7px;font-variant-numeric:tabular-nums}
+.izi-order-price {display:flex;align-items:center;min-height:26px;container-type:inline-size;font-variant-numeric:tabular-nums}
+.izi-order-price .izi-money {font-size:min(28px,calc(156cqi / var(--price-length)))}
+.izi-pack-meta {display:flex;align-items:center;gap:.25em;color:#b9b9bd;margin-top:6px;line-height:17px;font-variant-numeric:tabular-nums}
 .izi-pack-meta:empty {display:none}
 .izi-pack-stock {margin-left:auto;color:#a1a1a6}
 .izi-pack-picker {margin-top:24px}
@@ -176,16 +174,13 @@
   .izi-purchase-demo {padding-inline:4px}
 }
 
-.izi-order-shell {width:100%;min-width:0;border-radius:20px}
+.izi-order-shell {width:min(312px,100%);min-width:0;border-radius:20px}
 .izi-order-shell.top-tag {padding:2px 0 4px;background:linear-gradient(180deg, #ffffff05, transparent 11%),linear-gradient(180deg,#00ba781f 10%,transparent 25%)}
 .izi-tag-header {width:174px;margin-inline:auto;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px 8px 6px;color:#00ba78;font-size:12px;font-weight:600}
-.izi-price-header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
-.izi-price-header .izi-order-stock {min-width:132px;justify-content:space-between;margin:0 4px 0 auto;white-space:nowrap}
-.top-tag .izi-price-header .izi-order-stock {align-self:flex-start;position:relative;top:-5px}
-.izi-order-shell:not(.top-tag) .izi-order-instant {position:static;float:right;margin:0 0 8px 8px;width:max-content}
-.izi-order-shell:not(.top-tag) .izi-price-header {display:block}
-.izi-order-shell:not(.top-tag) .izi-order-stock {width:max-content;margin:6px 0 0}
+.izi-price-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px}
+.izi-price-header .izi-order-stock {position:relative;top:-4px;min-width:132px;justify-content:space-between;margin:0 4px 0 0;white-space:nowrap}
+.izi-order-shell:not(.top-tag) .izi-order-instant {position:static;width:max-content;margin:0 0 12px auto}
 .izi-money,.izi-money-row {display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.izi-money-row {line-height:1.24}
-.izi-money-digit {position:relative;display:block;width:1ch;height:1.24em;overflow:hidden;text-align:center}
-.izi-money-digit > span {position:absolute;inset:0;line-height:1.24}
+.izi-money-row {line-height:inherit}
+.izi-money-digit {position:relative;display:block;width:1ch;height:1lh;overflow:hidden;text-align:center}
+.izi-money-digit > span {position:absolute;inset:0;line-height:inherit}

@@ -52,6 +52,7 @@ function PurchasePanel() {
   const selected = packs.find(pack => pack.id === selectedId) ?? packs[0];
   const cents = packageMode ? selected.cents : quantity * 100;
   const total = formatPrice.format(cents / 100);
+  const displayPrice = packageMode ? price(cents / 100) : total;
 
   function showSafety() {
     const panel = dialog.current;
@@ -97,12 +98,14 @@ function PurchasePanel() {
       <div className="izi-order-body">
         {!topTag && <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>}
         <div className="izi-price-header">
-          <div className="izi-order-price"><RollingPrice value={cents} formatted={packageMode ? price(cents / 100) : total}/></div>
+          <div className="izi-order-price" style={{'--price-length': displayPrice.length}}>
+            <RollingPrice value={cents} formatted={displayPrice}/>
+          </div>
           {stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
         </div>
         {unitPrice && <div className="izi-pack-meta">
-          <span><RollingPrice value={packageMode ? cents / selected.count : 100}
-            formatted={packageMode ? rate(selected) : price(1)}/> за штуку</span>
+          <RollingPrice value={packageMode ? cents / selected.count : 100}
+            formatted={packageMode ? rate(selected) : price(1)}/><span>за штуку</span>
         </div>}
         <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
         {packageMode ? <PackagePicker packs={packs} selected={selected} select={select} hint={hint}/>
