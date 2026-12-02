@@ -1,0 +1,14 @@
+{
+  "name": "izi-safe-deal",
+  "private": true,
+  "scripts": {
+    "build": "esbuild index.jsx --bundle --jsx=automatic --minify --external:*.woff2 --outfile=app.js"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

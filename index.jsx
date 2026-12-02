@@ -1,0 +1,130 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import './base.css';
+import './purchase.css';
+import { OrderTotal } from './OrderTotal.jsx';
+import { ShieldMotion } from './ShieldMotion.jsx';
+
+const stock = 1986;
+const limit = 1000;
+const formatPrice = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB'});
+const formatCount = new Intl.NumberFormat('ru-RU');
+const asset = name => './' + name;
+
+function Icon({ name, size = 16 }) {
+  return <img src={asset(name + '.svg')} width={size} height={size} alt="" />;
+}
+
+function QuantityStepper({ quantity, setQuantity }) {
+  return (<div className="izi-stepper" role="group" aria-label="Количество товара">
+      <button disabled={quantity <= 1} aria-label="Уменьшить количество" onClick={() => setQuantity(q => Math.max(1, q - 1))}><Icon name="minus"/></button>
+      <output aria-live="polite" aria-atomic="true">{quantity}</output>
+      <button disabled={quantity >= limit} aria-label="Увеличить количество" onClick={() => setQuantity(q => Math.min(limit, q + 1))}><Icon name="plus"/></button>
+    </div>);
+}
+
+const safetyTerms = [
+  ['payment-hold', 'Деньги у площадки', 'Продавец получит деньги после вашего подтверждения'],
+  ['delivery-deadline', 'Выдача в срок', 'При задержке можно отменить сделку\nи вернуть деньги'],
+  ['inspect-item', 'Тщательно провертье', 'После вашего подтверждения открыть\nспор с продавцом нельзя'],
+  ['arbitration', 'Спор с арбитром', 'Откройте спор до конца срока проверки. Деньги заморозим до решения арбитра'],
+];
+
+function PurchasePanel() {
+  const [quantity, setQuantity] = useState(1);
+  const [safetyPressed, setSafetyPressed] = useState(false);
+  const [safetyOpen, setSafetyOpen] = useState(false);
+  const dialog = useRef(null);
+  const safetyButton = useRef(null);
+  const pressedBackdrop = useRef(false);
+  const total = formatPrice.format(quantity);
+
+  function showSafety() {
+    const panel = dialog.current;
+    if (panel.open) return;
+    panel.removeAttribute('data-closing');
+    panel.showModal();
+    panel.scrollTop = 0;
+    setSafetyOpen(true);
+  }
+
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('view') === 'safety') showSafety();
+  }, []);
+
+  function openSafety(event) {
+    setSafetyPressed(false);
+    dialog.current.toggleAttribute('data-instant', event.detail === 0);
+    showSafety();
+  }
+
+  async function close(event) {
+    const panel = dialog.current;
+    if (!panel.open || panel.hasAttribute('data-closing')) return;
+    if (event?.detail === 0) panel.setAttribute('data-instant', '');
+    panel.setAttribute('data-closing', '');
+    // Flush the new style so a close during entry picks up the reversing transitions.
+    getComputedStyle(panel).opacity;
+    await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
+    if (panel.open && panel.hasAttribute('data-closing')) panel.close();
+  }
+  function onClose() {
+    if (dialog.current.open) return;
+    dialog.current.removeAttribute('data-closing');
+    safetyButton.current?.focus({ preventScroll: true });
+    setSafetyOpen(false);
+  }
+
+  return <main className="izi-purchase-demo">
+    <section className="izi-order" aria-label="Покупка товара">
+      <div className="izi-order-body">
+        <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>
+        <div className="izi-order-price">{formatPrice.format(1)}</div>
+        <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>
+        <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
+        <div className="izi-order-quantity">
+          <div><strong>Количество</strong><small>До {formatCount.format(limit)} шт. за заказ</small></div>
+          <QuantityStepper quantity={quantity} setQuantity={setQuantity}/>
+        </div>
+        <button className="izi-order-buy izi-order-submit" aria-label={`Купить за ${total}`} type="button">
+          <span className="izi-buy-verb" aria-hidden="true">Купить за</span><OrderTotal rubles={quantity}/>
+        </button>
+      </div>
+      <button className="izi-order-safe" ref={safetyButton} onClick={openSafety} aria-haspopup="dialog"
+        data-pressed={safetyPressed || undefined}
+        onPointerDown={event => {
+          if (!event.isPrimary || event.button !== 0) return;
+          const button = event.currentTarget;
+          if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+          setSafetyPressed(true);
+        }}
+        onPointerUp={() => setSafetyPressed(false)} onPointerCancel={() => setSafetyPressed(false)}
+        onPointerLeave={() => setSafetyPressed(false)} onBlur={() => setSafetyPressed(false)}>
+        <Icon name="shield"/><span>Безопасная сделка</span><Icon name="chevron"/>
+      </button>
+    </section>
+
+    <dialog ref={dialog} className="izi-safe-dialog" aria-labelledby="izi-dialog-title" aria-describedby="izi-dialog-summary"
+      onClose={onClose}
+      onPointerDown={event => { pressedBackdrop.current = event.target === event.currentTarget; }}
+      onClick={event => { if (pressedBackdrop.current && event.target === event.currentTarget) close(event); }}>
+      <section className="izi-safe-panel" tabIndex={-1} autoFocus>
+        <ShieldMotion active={safetyOpen}/>
+        <header className="izi-safe-heading">
+          <h1 id="izi-dialog-title">Безопасная сделка</h1>
+          <p id="izi-dialog-summary">Продавец получит оплату только после подтверждения получения товара</p>
+        </header>
+        <ul className="izi-safe-terms">
+          {safetyTerms.map(([icon, title, description]) => <li key={icon}>
+            <img src={asset(icon + '.svg')} width="20" height="20" alt=""/>
+            <div><h2>{title}</h2><p>{description}</p></div>
+          </li>)}
+        </ul>
+        <button type="button" className="izi-order-buy" onClick={close}>Понял, спасибо</button>
+      </section>
+    </dialog>
+  </main>;
+}
+
+document.title = 'Покупка и безопасная сделка — IziMarket';
+createRoot(document.getElementById('root')).render(<PurchasePanel/>);
