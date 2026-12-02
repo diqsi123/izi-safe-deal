@@ -17,11 +17,20 @@ export const rate = pack => {
   const rubles = pack.cents / (100 * pack.count);
   return rubles < 0.01 ? fractionalPrice.format(rubles) : price(rubles);
 };
-export function PackagePicker({ packs, selected, select, hint }) {
+export function BestPack({ packs, select }) {
   // Compare integer cross-products so equal rates do not acquire a spurious discount.
   const cheapest = packs.reduce((best, pack) =>
     pack.cents * best.count < best.cents * pack.count ? pack : best);
   const hasSaving = packs.some(pack => pack.cents * cheapest.count > cheapest.cents * pack.count);
+  if (!hasSaving) return null;
+  return <div className="izi-best-pack">
+    <span className="izi-percent" aria-hidden="true">%</span>
+    <span><button type="button" onClick={() => select(cheapest.id)}>Выгоднее всего {cheapest.count} шт.</button>
+      {' · '}{rate(cheapest)} за штуку</span>
+  </div>;
+}
+
+export function PackagePicker({ packs, selected, select }) {
   return <div className="izi-pack-picker">
     <div className="izi-pack-legend">Количество</div>
     <div className="izi-pack-options" role="group" aria-label="Варианты продавца">
@@ -29,9 +38,7 @@ export function PackagePicker({ packs, selected, select, hint }) {
         aria-label={pack.count + ' шт., ' + price(pack.cents / 100)}
         onClick={() => select(pack.id)}>{pack.count}</button>)}
     </div>
-    {hint && hasSaving && <p className="izi-pack-hint"><span aria-hidden="true">↘</span>
-      <span>Выгоднее <b>· {cheapest.count} шт. по {rate(cheapest)}</b></span>
-    </p>}
+
   </div>;
 }
 

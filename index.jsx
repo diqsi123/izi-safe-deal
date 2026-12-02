@@ -5,7 +5,7 @@ import './purchase.css';
 import { RollingPrice } from './OrderTotal.jsx';
 import { ShieldMotion } from './ShieldMotion.jsx';
 
-import { initialPacks, PackagePicker, PackageSettings, price, rate } from './PackageSettings.jsx';
+import { initialPacks, BestPack, PackagePicker, PackageSettings, price, rate } from './PackageSettings.jsx';
 
 const stock = 1986;
 const limit = 1000;
@@ -39,7 +39,7 @@ function PurchasePanel() {
   const dialog = useRef(null);
   const safetyButton = useRef(null);
   const pressedBackdrop = useRef(false);
-  const [packageMode, setMode] = useState(false);
+  const [packageMode, setMode] = useState(() => new URLSearchParams(location.search).get('view') === 'packs');
   const [packs, setPacks] = useState(initialPacks);
   const [selectedId, select] = useState(initialPacks[0].id);
   const [topTag, setTopTag] = useState(true);
@@ -103,12 +103,15 @@ function PurchasePanel() {
           </div>
           {stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
         </div>
-        {unitPrice && <div className="izi-pack-meta">
-          <RollingPrice value={packageMode ? cents / selected.count : 100}
-            formatted={packageMode ? rate(selected) : price(1)}/><span>за штуку</span>
+        {(packageMode || unitPrice) && <div className="izi-pack-meta">
+          {packageMode && <strong>{formatCount.format(selected.count)} шт.</strong>}
+          {packageMode && unitPrice && <span aria-hidden="true">·</span>}
+          {unitPrice && <span className="izi-rate"><RollingPrice value={packageMode ? cents / selected.count : 100}
+            formatted={packageMode ? rate(selected) : price(1)}/><span>за штуку</span></span>}
         </div>}
+        {packageMode && hint && <BestPack packs={packs} select={select}/>}
         <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
-        {packageMode ? <PackagePicker packs={packs} selected={selected} select={select} hint={hint}/>
+        {packageMode ? <PackagePicker packs={packs} selected={selected} select={select}/>
           : <div className="izi-order-quantity">
           <div><strong>Количество</strong><small>До {formatCount.format(limit)} шт. за заказ</small></div>
           <QuantityStepper quantity={quantity} setQuantity={setQuantity}/>
