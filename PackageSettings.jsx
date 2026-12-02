@@ -23,7 +23,7 @@ export function BestPack({ packs, select }) {
     pack.cents * best.count < best.cents * pack.count ? pack : best);
   const hasSaving = packs.some(pack => pack.cents * cheapest.count > cheapest.cents * pack.count);
   if (!hasSaving) return null;
-  return <div className="izi-best-pack">
+  return <div data-layout-key="saving" className="izi-best-pack">
     <svg className="izi-percent" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path fill="currentColor" fillRule="evenodd" d="
         M7.1 1.1Q8 .5 8.9 1.1L10.4 2.1L12.2 2.4Q13.4 2.6 13.6 3.8L13.9 5.6L14.9 7.1Q15.5 8 14.9 8.9
@@ -41,9 +41,9 @@ export function BestPack({ packs, select }) {
 
 export function PackagePicker({ packs, selected, select }) {
   return <div className="izi-pack-picker">
-    <div className="izi-pack-legend">Количество</div>
+    <div data-layout-key="legend" className="izi-pack-legend">Количество</div>
     <div className="izi-pack-options" role="group" aria-label="Варианты продавца">
-      {packs.map(pack => <button key={pack.id} aria-pressed={pack.id === selected.id}
+      {packs.map(pack => <button key={pack.id} data-layout-key={'pack-'+pack.id} aria-pressed={pack.id === selected.id}
         aria-label={pack.count + ' шт., ' + price(pack.cents / 100)}
         onClick={() => select(pack.id)}>{pack.count}</button>)}
     </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './base.css';
 import './purchase.css';
+import { CardMotion } from './CardMotion.jsx';
 import { RollingPrice } from './OrderTotal.jsx';
 import { ShieldMotion } from './ShieldMotion.jsx';
 
@@ -92,35 +93,35 @@ function PurchasePanel() {
 
   return <main className="izi-purchase-demo">
     <div className="izi-playground">
-    <section className={topTag ? 'izi-order-shell top-tag' : 'izi-order-shell'} aria-label="Покупка товара">
-      {topTag && <div className="izi-tag-header"><Icon name="bolt"/>Моментальная выдача</div>}
+    <CardMotion layout={JSON.stringify([packageMode, packs, topTag, unitPrice, hint, stockVisible])} className={topTag ? 'izi-order-shell top-tag' : 'izi-order-shell'}>
+      {topTag && <div data-layout-key="tag" className="izi-tag-header"><Icon name="bolt"/>Моментальная выдача</div>}
       <div className={packageMode ? 'izi-order izi-order-pack' : 'izi-order'}>
       <div className="izi-order-body">
-        {!topTag && <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>}
+        {!topTag && <div data-layout-key="tag" className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>}
         <div className="izi-price-header">
-          <div className="izi-order-price" style={{'--price-length': displayPrice.length}}>
+          <div data-layout-key="price" className="izi-order-price" style={{'--price-length': displayPrice.length}}>
             <RollingPrice value={cents} formatted={displayPrice}/>
           </div>
-          {stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
+          {stockVisible && <div data-layout-key="stock" className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
         </div>
         {(packageMode || unitPrice) && <div className="izi-pack-meta">
-          {packageMode && <strong>{formatCount.format(selected.count)} шт.</strong>}
+          {packageMode && <strong data-layout-key="selected-count">{formatCount.format(selected.count)} шт.</strong>}
           {packageMode && unitPrice && <span aria-hidden="true">·</span>}
-          {unitPrice && <span className="izi-rate"><RollingPrice value={packageMode ? cents / selected.count : 100}
+          {unitPrice && <span data-layout-key="unit-price" className="izi-rate"><RollingPrice value={packageMode ? cents / selected.count : 100}
             formatted={packageMode ? rate(selected) : price(1)}/><span>за штуку</span></span>}
         </div>}
         {packageMode && hint && <BestPack packs={packs} select={select}/>}
-        <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
+        <div data-layout-key="note" className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
         {packageMode ? <PackagePicker packs={packs} selected={selected} select={select}/>
-          : <div className="izi-order-quantity">
+          : <div data-layout-key="stepper" className="izi-order-quantity">
           <div><strong>Количество</strong><small>До {formatCount.format(limit)} шт. за заказ</small></div>
           <QuantityStepper quantity={quantity} setQuantity={setQuantity}/>
         </div>}
-        <button className="izi-order-buy izi-order-submit" aria-label={`Купить за ${total}`} type="button">
+        <button data-layout-key="buy" className="izi-order-buy izi-order-submit" aria-label={`Купить за ${total}`} type="button">
           <span className="izi-buy-verb" aria-hidden="true">Купить за</span><RollingPrice value={cents} formatted={total}/>
         </button>
       </div>
-      <button className="izi-order-safe" ref={safetyButton} onClick={openSafety} aria-haspopup="dialog"
+      <button data-layout-key="safety" className="izi-order-safe" ref={safetyButton} onClick={openSafety} aria-haspopup="dialog"
         data-pressed={safetyPressed || undefined}
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -133,7 +134,7 @@ function PurchasePanel() {
         <Icon name="shield"/><span>Безопасная сделка</span><Icon name="chevron"/>
       </button>
       </div>
-    </section>
+    </CardMotion>
 
     <PackageSettings {...{packageMode,setMode,packs,setPacks,topTag,setTopTag,unitPrice,setUnitPrice,
       hint,setHint,stockVisible,setStockVisible,limit}}/>
