@@ -5,6 +5,8 @@ import './purchase.css';
 import { OrderTotal } from './OrderTotal.jsx';
 import { ShieldMotion } from './ShieldMotion.jsx';
 
+import { initialPacks, PackagePicker, PackageSettings, price, rate } from './PackageSettings.jsx';
+
 const stock = 1986;
 const limit = 1000;
 const formatPrice = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB'});
@@ -37,7 +39,16 @@ function PurchasePanel() {
   const dialog = useRef(null);
   const safetyButton = useRef(null);
   const pressedBackdrop = useRef(false);
-  const total = formatPrice.format(quantity);
+  const [packageMode, setMode] = useState(true);
+  const [packs, setPacks] = useState(initialPacks);
+  const [selectedId, select] = useState(initialPacks[0].id);
+  const [people, setPeople] = useState(true);
+  const [unitPrice, setUnitPrice] = useState(true);
+  const [hint, setHint] = useState(true);
+  const [stockVisible, setStockVisible] = useState(true);
+  const selected = packs.find(pack => pack.id === selectedId) ?? packs[0];
+  const cents = packageMode ? selected.cents : quantity * 100;
+  const total = formatPrice.format(cents / 100);
 
   function showSafety() {
     const panel = dialog.current;
@@ -76,18 +87,23 @@ function PurchasePanel() {
   }
 
   return <main className="izi-purchase-demo">
-    <section className="izi-order" aria-label="Покупка товара">
+    <div className="izi-playground">
+    <section className={packageMode ? "izi-order izi-order-pack" : "izi-order"} aria-label="Покупка товара">
       <div className="izi-order-body">
         <div className="izi-order-instant"><Icon name="bolt"/>Выдача сразу</div>
-        <div className="izi-order-price">{formatPrice.format(1)}</div>
-        <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>
+        <div className="izi-order-price">{packageMode ? price(cents / 100) : formatPrice.format(1)}</div>
+        {packageMode ? <div className="izi-pack-meta">
+          {unitPrice && <span>{rate(selected)} за {people ? 'человека' : 'штуку'}</span>}
+          {stockVisible && <span className="izi-pack-stock">В наличии {formatCount.format(stock)}</span>}
+        </div> : stockVisible && <div className="izi-order-stock">В наличии <span>{formatCount.format(stock)} шт.</span></div>}
         <div className="izi-order-note"><Icon name="record" size={20}/><span>Нужно включить запись экрана перед просмотром данных</span></div>
-        <div className="izi-order-quantity">
+        {packageMode ? <PackagePicker packs={packs} selected={selected} select={select} people={people} hint={hint}/>
+          : <div className="izi-order-quantity">
           <div><strong>Количество</strong><small>До {formatCount.format(limit)} шт. за заказ</small></div>
           <QuantityStepper quantity={quantity} setQuantity={setQuantity}/>
-        </div>
+        </div>}
         <button className="izi-order-buy izi-order-submit" aria-label={`Купить за ${total}`} type="button">
-          <span className="izi-buy-verb" aria-hidden="true">Купить за</span><OrderTotal rubles={quantity}/>
+          <span className="izi-buy-verb" aria-hidden="true">Купить за</span><OrderTotal cents={cents}/>
         </button>
       </div>
       <button className="izi-order-safe" ref={safetyButton} onClick={openSafety} aria-haspopup="dialog"
@@ -103,6 +119,10 @@ function PurchasePanel() {
         <Icon name="shield"/><span>Безопасная сделка</span><Icon name="chevron"/>
       </button>
     </section>
+
+    <PackageSettings {...{packageMode,setMode,packs,setPacks,people,setPeople,unitPrice,setUnitPrice,
+      hint,setHint,stockVisible,setStockVisible,limit}}/>
+    </div>
 
     <dialog ref={dialog} className="izi-safe-dialog" aria-labelledby="izi-dialog-title" aria-describedby="izi-dialog-summary"
       onClose={onClose}

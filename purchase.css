@@ -122,3 +122,56 @@
   .izi-order-safe:is([data-pressed],:focus-visible:active)::before {transition-duration:115ms}
 }
 .izi-stepper output {display:block}
+
+.izi-purchase-demo:has(.izi-playground) {align-items:start}
+.izi-playground {
+  display:grid; grid-template-columns:minmax(0,392px) 284px; align-items:start;
+  gap:clamp(28px,5vw,76px); width:min(100%,752px); margin:clamp(32px,12vh,112px) auto 32px;
+}
+.izi-playground .izi-order {width:100%}
+.izi-order-pack .izi-order-body {padding:24px 22px 16px}
+.izi-order-pack .izi-order-instant {position:static;float:right;width:max-content;margin:0 0 6px 8px}
+.izi-order-pack .izi-order-price {line-height:1.1;font-variant-numeric:tabular-nums}
+.izi-pack-meta {clear:both;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#b9b9bd;margin-top:7px;font-variant-numeric:tabular-nums}
+.izi-pack-meta:empty {display:none}
+.izi-pack-stock {margin-left:auto;color:#a1a1a6}
+.izi-pack-picker {margin-top:24px}
+.izi-pack-legend {font-size:13px;font-weight:600}
+.izi-pack-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.izi-pack-options button {height:38px;background:#2c2c2f;color:#d8d8db;border-radius:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.izi-pack-options button[aria-pressed=true] {color:#8aebbe;background:#203d32;box-shadow:inset 0 0 0 1px #417e63}
+.izi-pack-hint {display:flex;align-items:baseline;gap:6px;color:#a6ada9;font-size:12px;line-height:17px;margin:9px 0 0}
+.izi-pack-hint > span:first-child {color:#68d49d;font-weight:700}
+.izi-pack-hint b {color:#b5ddc8;font-weight:550}
+.izi-total-place:first-child.occupied {margin-right:0}
+.izi-total-place:nth-child(3).occupied {margin-right:.25em}
+.izi-config {padding:20px;border-radius:18px;background:#1b1b1d;width:100%}
+.izi-config h2 {font-size:16px;line-height:21px;margin:0 0 18px;letter-spacing:-.3px;color:#f3f3f4}
+.izi-config-label,.izi-config-columns {font-size:11px;color:#a6a6ad}
+.izi-config-mode {display:flex;margin:6px 0 14px;padding:3px;background:#151516;border-radius:10px}
+.izi-config-mode button {flex:1;min-height:32px;background:transparent;color:#acacb2;border-radius:8px;font-weight:550}
+.izi-config-mode button[aria-pressed=true] {background:#373739;color:#f4f4f4}
+.izi-config-unit,.izi-config-toggle {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.izi-config-unit select,.izi-config-row input {font:inherit;color:#eee;background:#2b2b2e;border:0;border-radius:8px}
+.izi-config-unit select {padding:6px 8px;cursor:pointer}
+.izi-config-packs {margin:12px 0 8px;padding:14px 0;border-block:1px solid #343437}
+.izi-config h3 {font-size:13px;display:flex;justify-content:space-between;margin:0 0 10px;font-weight:600}
+.izi-config h3 span {font-size:11px;font-weight:500;color:#aaaab0}
+.izi-config-row {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) 28px;gap:6px;align-items:center;margin-top:4px}
+.izi-config-row input {width:100%;height:32px;padding:0 9px;font-variant-numeric:tabular-nums}
+.izi-config-row input[aria-invalid=true] {box-shadow:inset 0 0 0 1px #c3756d}
+.izi-config-remove {height:30px;background:transparent;color:#aeafb2!important;font-size:18px!important}
+.izi-config-add {margin-top:8px;border-radius:8px;background:#2b2b2e;padding:7px 10px}
+.izi-config-toggle {position:relative;cursor:pointer}
+.izi-config-toggle input {position:absolute;right:0;opacity:0;width:32px;height:20px}
+.izi-config-switch {box-sizing:border-box;width:30px;height:18px;border-radius:10px;background:#49494e;padding:3px;transition:background-color 150ms ease-out}
+.izi-config-switch::after {content:'';display:block;width:12px;height:12px;background:#fff;border-radius:50%;transition:transform 150ms ease-out}
+.izi-config-toggle input:checked + span {background:#15865c}
+.izi-config-toggle input:checked + span::after {transform:translateX(12px)}
+@media(hover:hover) {
+  .izi-pack-options button:not([aria-pressed=true]):hover,.izi-config-add:enabled:hover {background:#37373b}
+}
+@media(max-width:700px) {
+  .izi-playground {grid-template-columns:minmax(0,392px);justify-content:center;gap:18px;margin:12px auto}
+  .izi-order-pack .izi-order-body {padding:20px 16px 14px}
+}

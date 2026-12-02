@@ -1,10 +1,11 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { moveGlyph } from './amount-motion.js';
 
-const places = [1000, 100, 10, 1];
+const places = [100000, 10000, 1000, 100, 10, 1];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-export function OrderTotal({ rubles }) {
+export function OrderTotal({ cents }) {
+  const rubles = Math.floor(cents / 100);
   const digits = useRef(null);
   const previous = useRef(rubles);
   useLayoutEffect(() => {
@@ -24,6 +25,6 @@ export function OrderTotal({ rubles }) {
   return <span className="izi-total" aria-hidden="true">
     <span className="izi-total-digits" ref={digits}>
       {places.map(place => <span className="izi-total-place" key={place}/>)}
-    </span><span className="izi-total-cents">,00 ₽</span>
+    </span><span className="izi-total-cents">,{String(cents % 100).padStart(2, '0')} ₽</span>
   </span>;
 }
